@@ -1,0 +1,30 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Go
+bin/
+coverage.out
+vendor/
+
+# Node / Vite
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local artifacts
+tmp/
+docs/log/*.md
+!docs/log/.gitkeep

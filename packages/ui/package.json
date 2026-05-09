@@ -1,0 +1,19 @@
+{
+  "name": "@aura/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "@heroui/react": ">=3.0.0-beta.0",
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@heroui/react": "latest",
+    "@types/react": "latest",
+    "react": "latest",
+    "typescript": "latest"
+  }
+}

@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aura-postgres
+    environment:
+      POSTGRES_USER: aura
+      POSTGRES_PASSWORD: aura
+      POSTGRES_DB: aura
+    ports:
+      - "5432:5432"
+    volumes:
+      - aura-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aura -d aura"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dragonfly:
+    image: docker.dragonflydb.io/dragonflydb/dragonfly:latest
+    container_name: aura-dragonfly
+    command:
+      - "--logtostderr"
+      - "--cache_mode=false"
+      - "--dir=/data"
+      - "--dbfilename=dump"
+    ulimits:
+      memlock: -1
+    ports:
+      - "6379:6379"
+    volumes:
+      - aura-dragonfly-data:/data
+
+  nats:
+    image: nats:2-alpine
+    container_name: aura-nats
+    command: ["-js", "-m", "8222"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  spicedb:
+    image: authzed/spicedb:latest
+    container_name: aura-spicedb
+    command:
+      - "serve"
+      - "--grpc-preshared-key=dev-spicedb-key-change-me"
+      - "--http-enabled=true"
+    ports:
+      - "50051:50051"
+      - "8443:8443"
+
+  centrifugo:
+    image: centrifugo/centrifugo:v6
+    container_name: aura-centrifugo
+    command: ["centrifugo", "--config=/centrifugo/config.json"]
+    depends_on:
+      - nats
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./centrifugo.config.json:/centrifugo/config.json:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: aura-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  aura-postgres-data:
+  aura-dragonfly-data:
