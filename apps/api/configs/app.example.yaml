@@ -1,0 +1,80 @@
+http:
+  host: 127.0.0.1
+  port: 8080
+  shutdown_timeout: 10s
+
+logging:
+  level: info
+  format: console
+  file_path: ""
+  max_size_mb: 100
+  max_backups: 3
+  max_age_days: 28
+  compress: true
+
+database:
+  driver: postgres
+  dsn: postgres://aura:aura@127.0.0.1:5432/aura?sslmode=disable
+
+cache:
+  addr: 127.0.0.1:6379
+  password: ""
+  db: 0
+  key_prefix: aura:dev
+
+auth:
+  access_token_ttl: 15m
+  refresh_token_ttl: 720h
+  email_code_ttl: 10m
+  email_code_rate_limit: 5
+  email_code_window: 1h
+  oauth_state_ttl: 10m
+  jwt_issuer: aura-api
+  jwt_secret: dev-only-change-me
+  cookie_name: aura_refresh
+  cookie_secure: false
+
+smtp:
+  host: 127.0.0.1
+  port: 1025
+  username: ""
+  password: ""
+  from: Aura <no-reply@aura.local>
+  start_tls: false
+
+oauth:
+  providers:
+    - name: local-oidc
+      client_id: ""
+      client_secret: ""
+      auth_url: ""
+      token_url: ""
+      userinfo_url: ""
+      redirect_url: http://127.0.0.1:8080/api/v1/auth/oauth/local-oidc/callback
+      scopes:
+        - openid
+        - email
+        - profile
+
+permission:
+  enabled: true
+  endpoint: 127.0.0.1:50051
+  preshared_key: dev-spicedb-key-change-me
+  insecure: true
+  bootstrap_schema: true
+  dev_http_api_enabled: true
+
+nats:
+  url: nats://127.0.0.1:4222
+
+realtime:
+  endpoint: http://127.0.0.1:8000/api
+  api_key: dev-centrifugo-api-key-change-me
+
+web:
+  base_url: http://127.0.0.1:5173
+
+supported:
+  locales:
+    - zh-CN
+    - en-US
